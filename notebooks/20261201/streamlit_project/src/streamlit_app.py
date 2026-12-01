@@ -39,18 +39,33 @@ with tab1:
         horizontal = True
         )
 
+    numeric_columns = list(df.select_dtypes(include = ['number']).columns)
+    categorical_columns = list(df.select_dtypes(exclude = ['number']).columns)
+
     if selected_plot == 'Scatter':
+
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            x_val = st.selectbox("X-Axis", options=numeric_columns)
+        with col2:
+            y_val = st.selectbox("Y-Axis", options=numeric_columns)
+        with col3:
+            size_val = st.selectbox("Size", options=[None] + numeric_columns, index=0)
         fig = get_scatter(
             df, 
-            x_col='median_house_value', 
-            y_col='median_income',
-            size='households'
+            x_col=x_val, 
+            y_col=y_val,
+            size=size_val
             )
         st.plotly_chart(fig)
     elif selected_plot == 'Histogram':
-        fig = get_histogram(df, 'median_house_value')
+        x_val = st.selectbox("X-Axis", options=numeric_columns)
+        fig = get_histogram(df, x_val)
         st.plotly_chart(fig)
 
+    st.header('Correlations')
+    fig = get_correlations(df)
+    st.plotly_chart(fig)
     
 with tab2:
     pass

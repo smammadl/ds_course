@@ -53,3 +53,14 @@ def get_histogram(df, x_col):
         title = f'{to_title(x_col)} Histogram'
     )
     return fig
+
+def get_correlations(df):
+    corr_matrix = df.select_dtypes(include=['number']).corr()
+    fig = px.imshow(
+        corr_matrix,
+        origin = 'lower',
+        text_auto = ".2f",
+        aspect = 'auto',
+        color_continuous_scale = 'RdBu'
+    )
+    return fig
